@@ -16,7 +16,34 @@ const GRADES = [
   { letter: "D", points: 1.0 },
   { letter: "F", points: 0.0 },
 ];
-const CREDITS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+const SCALE_KEY = "mr-calculate-scale";
+const SCALE_5 = [
+  { letter: "A", points: 5 },
+  { letter: "B", points: 4 },
+  { letter: "C", points: 3 },
+  { letter: "D", points: 2 },
+  { letter: "E", points: 1 },
+  { letter: "F", points: 0 },
+];
+const fmtPts = (n) =>
+  Number.isInteger(n) ? n.toFixed(1) : String(+n.toFixed(2));
+
+function loadScale() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SCALE_KEY));
+    if (
+      Array.isArray(s) &&
+      s.length &&
+      s.every((g) => g && typeof g.letter === "string" && g.letter)
+    )
+      return s;
+  } catch {}
+  return GRADES;
+}
+const CREDITS = [
+  0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 9, 10, 11, 12,
+];
 const STORAGE_KEY = "mr-calculate-courses";
 
 let nextId = 100;
@@ -33,8 +60,8 @@ const DEFAULTS = [
   { id: 3, name: "World Literature", grade: "A", credits: 3 },
 ];
 
-const pointsOf = (letter) =>
-  GRADES.find((g) => g.letter === letter)?.points ?? 0;
+// const pointsOf = (letter) =>
+//   GRADES.find((g) => g.letter === letter)?.points ?? 0;
 
 function loadCourses() {
   try {
@@ -85,6 +112,67 @@ function GpaCalculator() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
     } catch {}
   }, [courses]);
+  const [scale, setScale] = useState(loadScale);
+  useEffect(() => {
+    try {
+      localStorage.setItem(SCALE_KEY, JSON.stringify(scale));
+    } catch {}
+  }, [scale]);
+
+  const pointsOf = (letter) =>
+    Number(scale.find((g) => g.letter === letter)?.points) || 0;
+  const scaleMax = Math.max(0, ...scale.map((g) => Number(g.points) || 0)) || 4;
+
+  // Jo grade scale se hat gaya, us wale courses pehle grade par aa jayen
+  useEffect(() => {
+    const first = scale[0]?.letter;
+    setCourses((cs) => {
+      let changed = false;
+      const next = cs.map((c) => {
+        if (scale.some((g) => g.letter === c.grade)) return c;
+        changed = true;
+        return { ...c, grade: first };
+      });
+      return changed ? next : cs;
+    });
+  }, [scale]);
+
+  const [newGrade, setNewGrade] = useState({ letter: "", points: "" });
+  const [scaleMsg, setScaleMsg] = useState("");
+  const updatePoints = (letter, value) =>
+    setScale(
+      scale.map((g) =>
+        g.letter === letter
+          ? { ...g, points: value === "" ? "" : Number(value) }
+          : g,
+      ),
+    );
+  const removeGrade = (letter) =>
+    scale.length > 1 && setScale(scale.filter((g) => g.letter !== letter));
+  const addGrade = () => {
+    const letter = newGrade.letter.trim();
+    const points = Number(newGrade.points);
+    if (
+      !letter ||
+      newGrade.points === "" ||
+      Number.isNaN(points) ||
+      points < 0
+    ) {
+      setScaleMsg("Enter a grade name and its points.");
+      return;
+    }
+    if (scale.some((g) => g.letter.toLowerCase() === letter.toLowerCase())) {
+      setScaleMsg(`"${letter}" is already in the list.`);
+      return;
+    }
+    setScale(
+      [...scale, { letter, points }].sort(
+        (a, b) => Number(b.points) - Number(a.points),
+      ),
+    );
+    setNewGrade({ letter: "", points: "" });
+    setScaleMsg("");
+  };
 
   const { gpa, totalCredits, totalPoints } = useMemo(() => {
     const totalCredits = courses.reduce((s, c) => s + c.credits, 0);
@@ -97,7 +185,7 @@ function GpaCalculator() {
       totalPoints,
       gpa: totalCredits ? totalPoints / totalCredits : 0,
     };
-  }, [courses]);
+  }, [courses, scale]);
   const [reportOpen, setReportOpen] = useState(false);
 
   const reportData = {
@@ -110,7 +198,11 @@ function GpaCalculator() {
     gpa,
     totalCredits,
     totalPoints,
-    scale: GRADES,
+    scale: scale.map((g) => ({
+      letter: g.letter,
+      points: Number(g.points) || 0,
+    })),
+    scaleMax,
   };
 
   const update = (id, field, value) =>
@@ -183,9 +275,9 @@ function GpaCalculator() {
                     aria-label="Letter grade"
                     onChange={(e) => update(c.id, "grade", e.target.value)}
                   >
-                    {GRADES.map((g) => (
+                    {scale.map((g) => (
                       <option key={g.letter} value={g.letter}>
-                        {g.letter} · {g.points.toFixed(1)} pts
+                        {g.letter} · {fmtPts(Number(g.points))} pts
                       </option>
                     ))}
                   </select>
@@ -224,10 +316,92 @@ function GpaCalculator() {
 
           <footer className="panel-foot">
             <span>Changes calculate instantly</span>
-            <span className="caps">GPA · out of 4.00</span>
+            <span className="caps">GPA · out of {scaleMax.toFixed(2)}</span>
           </footer>
         </section>
-
+        <details className="scale-editor">
+          <summary>Customize grading scale</summary>
+          <div className="se-body">
+            <p className="se-help">
+              Change the grade points to match your university. Your GPA is
+              shown out of the highest grade point in this list.
+            </p>
+            <div className="se-presets">
+              <button
+                type="button"
+                className="se-btn"
+                onClick={() => setScale(GRADES)}
+              >
+                Standard 4.0
+              </button>
+              <button
+                type="button"
+                className="se-btn"
+                onClick={() => setScale(SCALE_5)}
+              >
+                5.0 scale
+              </button>
+            </div>
+            <div className="se-rows">
+              {scale.map((g) => (
+                <div className="se-row" key={g.letter}>
+                  <span className="se-letter">{g.letter}</span>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    inputMode="decimal"
+                    aria-label={`Grade points for ${g.letter}`}
+                    value={g.points}
+                    onChange={(e) => updatePoints(g.letter, e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="se-x"
+                    onClick={() => removeGrade(g.letter)}
+                    disabled={scale.length < 2}
+                    aria-label={`Remove grade ${g.letter}`}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="se-add">
+              <input
+                type="text"
+                maxLength={4}
+                placeholder="Grade (e.g. A+)"
+                aria-label="New grade letter"
+                value={newGrade.letter}
+                onChange={(e) =>
+                  setNewGrade({ ...newGrade, letter: e.target.value })
+                }
+              />
+              <input
+                type="number"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="Points"
+                aria-label="New grade points"
+                value={newGrade.points}
+                onChange={(e) =>
+                  setNewGrade({ ...newGrade, points: e.target.value })
+                }
+              />
+              <button type="button" className="se-btn" onClick={addGrade}>
+                Add grade
+              </button>
+            </div>
+            {scaleMsg && (
+              <p className="se-msg" role="alert">
+                {scaleMsg}
+              </p>
+            )}
+          </div>
+        </details>
         <section className="results">
           <div className="gpa-card">
             <div className="gpa-top">
@@ -237,18 +411,19 @@ function GpaCalculator() {
               </span>
             </div>
             <div className="gpa-value">
-              {gpa.toFixed(2)} <small>/ 4.00</small>
+              {gpa.toFixed(2)}
+              <small>/ {scaleMax.toFixed(2)}</small>
             </div>
             <div
               className="bar"
               role="progressbar"
               aria-valuenow={gpa}
               aria-valuemin={0}
-              aria-valuemax={4}
+              aria-valuemax={scaleMax}
             >
               <div
                 className="bar-fill"
-                style={{ width: `${(gpa / 4) * 100}%` }}
+                style={{ width: `${(gpa / scaleMax) * 100}%` }}
               />
             </div>
             <p className="gpa-note">Credit-hour weighted · updates instantly</p>

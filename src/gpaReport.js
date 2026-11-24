@@ -147,7 +147,7 @@ export async function buildReport(data) {
   y = ensureSpace(after() + 12, 70);
   heading("Result Summary", y);
   const summary = [
-    ["GPA", `${gpa.toFixed(2)} / 4.00`],
+    ["GPA", `${gpa.toFixed(2)} / ${(data.scaleMax ?? 4).toFixed(2)}`],
     ["Total Credit Hours", String(totalCredits)],
     ["Total Courses", String(courses.length)],
     ["Total Grade Points", totalPoints.toFixed(1)],

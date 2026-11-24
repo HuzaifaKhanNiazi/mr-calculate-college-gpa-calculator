@@ -271,7 +271,129 @@ select {
   letter-spacing: 0.08em;
   color: #fff;
 }
+.scale-editor {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid #dde7f5;
+  border-radius: 16px;
+}
+.scale-editor summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 700;
+  color: var(--navy);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.scale-editor summary::-webkit-details-marker {
+  display: none;
+}
+.scale-editor summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: #3d8fe0;
+}
+.scale-editor[open] summary::after {
+  content: "−";
+}
+.se-body {
+  padding: 0 18px 18px;
+  display: grid;
+  gap: 14px;
+}
+.se-help {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.se-presets,
+.se-add {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.se-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #c4dcf7;
+  background: #eaf3ff;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+.se-btn:hover {
+  background: #dcebff;
+}
+.se-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.se-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dde7f5;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+.se-letter {
+  min-width: 34px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.se-row input,
+.se-add input {
+  height: 38px;
+  border: 1px solid #c9dbef;
+  border-radius: 8px;
+  background: #f7faff;
+  padding: 0 10px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  min-width: 0;
+}
+.se-row input {
+  flex: 1;
+  width: 70px;
+}
+.se-add input:first-child {
+  width: 130px;
+}
+.se-add input:nth-child(2) {
+  width: 110px;
+}
+.se-x {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.se-x:hover:not(:disabled) {
+  background: #fdecea;
+  color: #a8281b;
+}
+.se-x:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.se-msg {
+  color: #a8281b;
+  font-size: 0.9rem;
+}
 
+@media (max-width: 560px) {
+  .se-rows {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 /* Results */
 .results {
   display: grid;

@@ -48,31 +48,8 @@ function SeoContent() {
             assigned to each course. Courses with more credit hours generally
             have a greater effect on your final GPA.
           </p>
-
-          {/* <h3>Who Can Use a College GPA Calculator?</h3>
-          <ul>
-            <li>
-              <strong>College students:</strong> Calculate your GPA for a
-              semester or academic term.
-            </li>
-            <li>
-              <strong>University students:</strong> Check your academic
-              performance across multiple courses.
-            </li>
-            <li>
-              <strong>New students:</strong> Understand how grades and grade
-              points affect GPA.
-            </li>
-            <li>
-              <strong>Students planning their goals:</strong> Estimate the
-              grades needed to achieve a target GPA.
-            </li>
-            <li>
-              <strong>Students tracking progress:</strong> Compare semester
-              results and monitor academic improvement.
-            </li>
-          </ul> */}
         </section>
+
         <section className="scale" aria-labelledby="scale-title">
           <h2 id="scale-title">
             Letter Grades and Numerical Equivalents Used in This Calculator
@@ -137,7 +114,20 @@ function SeoContent() {
             the treatment of pass/fail courses may vary by institution.
           </p>
         </section>
-
+        <section aria-labelledby="gpa-diff">
+          <h2 id="gpa-diff">Semester GPA vs Cumulative GPA</h2>
+          <p>
+            A Semester GPA measures your Grade Point Average for one term or
+            semester, while Cumulative GPA (CGPA) represents your overall GPA
+            across all completed semesters or terms.It changes with every
+            semester because it reflects your performance during that particular
+            term. However, CGPA usually changes more gradually because it is
+            calculated using the grades and credit hours from all completed
+            semesters.Semester GPA tracks your academic performance in a single
+            semester, while CGPA represents your overall academic performance
+            and record.
+          </p>
+        </section>
         <section aria-labelledby="how-to-calc">
           <h2 id="how-to-calc">How to Calculate College GPA</h2>
           <p>
