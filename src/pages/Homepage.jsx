@@ -12,11 +12,11 @@ const TOOLS = [
   },
   {
     name: "CGPA Calculator",
-    path: "/cgpa-calculator",
+    path: "/cumulative-gpa-calculator",
     category: "Education",
-    desc: "Combine multiple semesters and find your cumulative GPA in one place.",
+    desc: "Combine all your semesters, retakes and previous GPA into one cumulative GPA.",
     icon: "M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z",
-    ready: false,
+    ready: true,
   },
   {
     name: "Percentage Calculator",
@@ -172,7 +172,7 @@ export default function HomePage() {
               aria-labelledby="hm-tools"
             >
               <div className="hm-head">
-                <h2 id="hm-tools">Popular calculators</h2>
+                <h2 id="hm-tools">Calculators</h2>
                 <p>Pick a tool and get your answer in seconds.</p>
               </div>
               <div className="hm-tools">

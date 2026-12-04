@@ -1,4 +1,4 @@
-export const SITE = "https://mr-calculate.com"; // My domain
+export const SITE = "https://mr-calculate.com";
 
 const webApp = (name, path, description) => ({
   "@context": "https://schema.org",
@@ -17,7 +17,7 @@ export const PAGES = [
     path: "/",
     title: "Free Online Calculators | Mr Calculate",
     description:
-      "Mr Calculate offers free online calculators, including a college GPA calculator,percentage calculator and many more. Fast, simple and accurate.",
+      "Mr Calculate offers free online calculators, including a college GPA calculator,CGPA calculator and many more. Fast, simple and accurate.No signup needed",
     schema: [
       {
         "@context": "https://schema.org",
@@ -43,6 +43,19 @@ export const PAGES = [
         "College GPA Calculator",
         "/college-gpa-calculator",
         "Free college GPA calculator with credit hours on a 4.0 scale.",
+      ),
+    ],
+  },
+  {
+    path: "/cumulative-gpa-calculator",
+    title: "Cumulative GPA Calculator | Mr Calculate",
+    description:
+      "Free cumulative GPA calculator. Add semesters, previous GPA and credits, retaken classes, major GPA and a custom grading scale to find your overall GPA.",
+    schema: [
+      webApp(
+        "Cumulative GPA Calculator",
+        "/cumulative-gpa-calculator",
+        "Free cumulative GPA calculator with multiple semesters, previous semesters, retakes, major GPA and a custom grading scale.",
       ),
     ],
   },

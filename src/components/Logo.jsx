@@ -1,4 +1,8 @@
-export function LogoIcon({ size = 38 }) {
+import { useId } from "react";
+
+export function LogoIcon({ size = 40 }) {
+  // Har logo ka apna gradient id (header aur footer dono par logo hai)
+  const gid = "lg" + useId().replace(/:/g, "");
   return (
     <svg
       width={size}
@@ -7,22 +11,32 @@ export function LogoIcon({ size = 38 }) {
       aria-hidden="true"
       focusable="false"
     >
-      {/* Calculator body */}
-      <rect x="11" y="3" width="42" height="58" rx="7" fill="#eaf3ff" />
-      {/* Screen */}
-      <rect x="17" y="9" width="30" height="15" rx="3.5" fill="#173a63" />
-      {/* Keys */}
-      <g fill="#173a63">
-        <rect x="17" y="30" width="8" height="7.5" rx="2" />
-        <rect x="28" y="30" width="8" height="7.5" rx="2" />
-        <rect x="39" y="30" width="8" height="7.5" rx="2" />
-        <rect x="17" y="41" width="8" height="7.5" rx="2" />
-        <rect x="28" y="41" width="8" height="7.5" rx="2" />
-        <rect x="17" y="52" width="8" height="5" rx="2" />
-        <rect x="28" y="52" width="8" height="5" rx="2" />
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8cc8ff" />
+          <stop offset="1" stopColor="#3d8fe0" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill={`url(#${gid})`} />
+      <rect x="16" y="9" width="32" height="46" rx="5.5" fill="#173a63" />
+      <rect
+        x="20.5"
+        y="13.5"
+        width="23"
+        height="11.5"
+        rx="2.5"
+        fill="#eaf3ff"
+      />
+      <g fill="#cfe3fa">
+        <rect x="20.5" y="29.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="28.75" y="29.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="37" y="29.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="20.5" y="37.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="28.75" y="37.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="20.5" y="45.5" width="6.5" height="5.5" rx="1.5" />
+        <rect x="28.75" y="45.5" width="6.5" height="5.5" rx="1.5" />
       </g>
-      {/* "=" key */}
-      <rect x="39" y="41" width="8" height="16" rx="2" fill="#3d8fe0" />
+      <rect x="37" y="37.5" width="6.5" height="13.5" rx="1.5" fill="#8cc8ff" />
     </svg>
   );
 }

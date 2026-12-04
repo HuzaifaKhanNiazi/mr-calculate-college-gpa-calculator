@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SeoContent from "../components/Seocontent.jsx";
-
 import ReportDialog from "../components/ReportDialog.jsx";
+
 const GRADES = [
   { letter: "A", points: 4.0 },
   { letter: "A-", points: 3.7 },
@@ -25,6 +25,15 @@ const SCALE_5 = [
   { letter: "D", points: 2 },
   { letter: "E", points: 1 },
   { letter: "F", points: 0 },
+];
+
+const TOC = [
+  ["what-is", "What is college GPA?"],
+  ["how-to-use", "How to use the college GPA calculator"],
+  ["semester-vs-cumulative-gpa", "Semester GPA vs cumulative GPA"],
+  ["how-to-calc", "How to calculate college GPA"],
+  ["semester-impact", "How do credit hours affect your college GPA?"],
+  ["good-gpa", "What is a good GPA?"],
 ];
 const fmtPts = (n) =>
   Number.isInteger(n) ? n.toFixed(1) : String(+n.toFixed(2));
@@ -59,9 +68,6 @@ const DEFAULTS = [
   { id: 2, name: "Applied Statistics", grade: "B", credits: 3 },
   { id: 3, name: "World Literature", grade: "A", credits: 3 },
 ];
-
-// const pointsOf = (letter) =>
-//   GRADES.find((g) => g.letter === letter)?.points ?? 0;
 
 function loadCourses() {
   try {
@@ -106,6 +112,9 @@ const TrashIcon = ({ size = 20 }) => (
 
 function GpaCalculator() {
   const [courses, setCourses] = useState(loadCourses);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [hidden_result, setHidden_result] = useState(false);
+  const [tocOpen, setTocOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -122,8 +131,11 @@ function GpaCalculator() {
   const pointsOf = (letter) =>
     Number(scale.find((g) => g.letter === letter)?.points) || 0;
   const scaleMax = Math.max(0, ...scale.map((g) => Number(g.points) || 0)) || 4;
+  const orderIssue = scale.find(
+    (g, i) => i > 0 && Number(g.points) > Number(scale[i - 1].points),
+  );
+  const orderPrev = orderIssue ? scale[scale.indexOf(orderIssue) - 1] : null;
 
-  // Jo grade scale se hat gaya, us wale courses pehle grade par aa jayen
   useEffect(() => {
     const first = scale[0]?.letter;
     setCourses((cs) => {
@@ -136,7 +148,9 @@ function GpaCalculator() {
       return changed ? next : cs;
     });
   }, [scale]);
-
+  useEffect(() => {
+    setHidden_result(courses.length === 0);
+  }, [courses]);
   const [newGrade, setNewGrade] = useState({ letter: "", points: "" });
   const [scaleMsg, setScaleMsg] = useState("");
   const updatePoints = (letter, value) =>
@@ -186,7 +200,6 @@ function GpaCalculator() {
       gpa: totalCredits ? totalPoints / totalCredits : 0,
     };
   }, [courses, scale]);
-  const [reportOpen, setReportOpen] = useState(false);
 
   const reportData = {
     courses: courses.map((c) => ({
@@ -216,6 +229,11 @@ function GpaCalculator() {
   const n = courses.length;
   const courseLabel = `${n} ${n === 1 ? "course" : "courses"}`;
 
+  function loadResults() {
+    clearAll();
+    setHidden_result(true);
+  }
+
   return (
     <>
       <main className="page">
@@ -225,9 +243,8 @@ function GpaCalculator() {
           </h1>
           <p className="hero-text">
             Calculate your college GPA quickly and easily with the{" "}
-            <strong>Mr Calculate College GPA Calculator</strong>. Enter your
-            course grades and credit hours to find your Grade Point Average
-            without doing manual calculations.
+            <strong>College GPA Calculator</strong>. Enter your course grades
+            and credit hours to find your Grade Point Average (GPA).
           </p>
         </section>
         <section className="panel">
@@ -240,14 +257,14 @@ function GpaCalculator() {
               <span className="count">
                 <i className="dot-ring" /> {courseLabel}
               </span>
-              <button className="ghost" onClick={clearAll} disabled={!n}>
+              <button className="ghost" onClick={loadResults} disabled={!n}>
                 <TrashIcon size={18} /> Clear all
               </button>
             </div>
           </header>
 
           <div className="cols">
-            <span>Course name</span>
+            <span>Course (optional)</span>
             <span>Letter grade</span>
             <span>Credit hours</span>
             <span className="center">Remove</span>
@@ -301,7 +318,9 @@ function GpaCalculator() {
                 </label>
                 <button
                   className="icon-btn"
-                  onClick={() => remove(c.id)}
+                  onClick={() => {
+                    remove(c.id);
+                  }}
                   aria-label={`Remove ${c.name || "course"}`}
                 >
                   <TrashIcon />
@@ -310,7 +329,13 @@ function GpaCalculator() {
             ))}
           </div>
 
-          <button className="add" onClick={add}>
+          <button
+            className="add"
+            onClick={() => {
+              add();
+              setHidden_result(false);
+            }}
+          >
             <span className="plus">+</span> Add Course
           </button>
 
@@ -319,6 +344,7 @@ function GpaCalculator() {
             <span className="caps">GPA · out of {scaleMax.toFixed(2)}</span>
           </footer>
         </section>
+
         <details className="scale-editor">
           <summary>Customize grading scale</summary>
           <div className="se-body">
@@ -342,9 +368,20 @@ function GpaCalculator() {
                 5.0 scale
               </button>
             </div>
+            {orderIssue && (
+              <p className="se-warn" role="status">
+                "{orderIssue.letter}" ({orderIssue.points}) has more points than
+                "{orderPrev.letter}" ({orderPrev.points}). GPA is shown out of
+                the highest value, so a typo here changes the scale. Fix the
+                value or press "Standard 4.0" to reset.
+              </p>
+            )}
             <div className="se-rows">
               {scale.map((g) => (
-                <div className="se-row" key={g.letter}>
+                <div
+                  className={g === orderIssue ? "se-row bad" : "se-row"}
+                  key={g.letter}
+                >
                   <span className="se-letter">{g.letter}</span>
                   <input
                     type="number"
@@ -402,7 +439,9 @@ function GpaCalculator() {
             )}
           </div>
         </details>
-        <section className="results">
+
+        {/* Results  */}
+        <section className={hidden_result ? "results hide" : "results"}>
           <div className="gpa-card">
             <div className="gpa-top">
               <span className="eyebrow">Current GPA</span>
@@ -411,8 +450,7 @@ function GpaCalculator() {
               </span>
             </div>
             <div className="gpa-value">
-              {gpa.toFixed(2)}
-              <small>/ {scaleMax.toFixed(2)}</small>
+              {gpa.toFixed(2)} <small>/ {scaleMax.toFixed(2)}</small>
             </div>
             <div
               className="bar"
@@ -441,7 +479,7 @@ function GpaCalculator() {
               </div>
               <div>
                 <p className="muted">Total Quality Points</p>
-                <strong>{totalPoints.toFixed(1)}</strong>
+                <strong>{fmtPts(totalPoints)}</strong>
               </div>
             </div>
             <p className="muted small">
@@ -449,6 +487,8 @@ function GpaCalculator() {
             </p>
           </div>
         </section>
+
+        {/* Report  */}
         <div className="report-bar">
           <button
             className="btn btn-dark"
@@ -468,6 +508,36 @@ function GpaCalculator() {
           onClose={() => setReportOpen(false)}
           data={reportData}
         />
+
+        {/* onthispage  */}
+        <nav
+          className={tocOpen ? "otp" : "otp closed"}
+          aria-label="On this page"
+        >
+          <div className="otp-head">
+            <p className="otp-title">
+              On this page{" "}
+              <span className="otp-count">{`${TOC.length} sections`}</span>
+            </p>
+            <button
+              type="button"
+              className="otp-toggle"
+              aria-expanded={tocOpen}
+              aria-controls="otp-list"
+              onClick={() => setTocOpen((o) => !o)}
+            >
+              {tocOpen ? "Hide" : "Show"}
+            </button>
+          </div>
+          <ul id="otp-list" hidden={!tocOpen}>
+            {TOC.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <SeoContent />
       </main>
     </>

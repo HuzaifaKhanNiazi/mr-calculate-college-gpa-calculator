@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const GRADES = [
   { letter: "A", points: 4.0 },
   { letter: "A-", points: 3.7 },
@@ -34,13 +35,18 @@ function SeoContent() {
     <main>
       <article className="content">
         <section aria-labelledby="what-is">
-          <h2 id="what-is">What Is a College GPA Calculator?</h2>
-          <p>
+          <h2 id="what-is">What Is a College GPA?</h2>
+          {/* <p>
             A College GPA Calculator is an online tool that helps college and
             university students calculate their Grade Point Average (GPA) based
             on their course grades. GPA is a numerical representation of
             academic performance, commonly calculated on a 4.0 scale in the
             United States.
+          </p> */}
+          <p>
+            GPA (Grade Point Average) in college is a number—usually on a 4.0
+            scale—that summarizes your academic performance across your classes,
+            weighted by how many credit hours each class is worth.
           </p>
           <p>
             A <strong>College GPA Calculator with Credit Hours</strong>{" "}
@@ -114,8 +120,10 @@ function SeoContent() {
             the treatment of pass/fail courses may vary by institution.
           </p>
         </section>
-        <section aria-labelledby="gpa-diff">
-          <h2 id="gpa-diff">Semester GPA vs Cumulative GPA</h2>
+        <section aria-labelledby="semester-vs-cumulative-gpa">
+          <h2 id="semester-vs-cumulative-gpa">
+            Semester GPA vs Cumulative GPA
+          </h2>
           <p>
             A Semester GPA measures your Grade Point Average for one term or
             semester, while Cumulative GPA (CGPA) represents your overall GPA
@@ -236,8 +244,10 @@ function SeoContent() {
           </p>
         </section>
 
-        <section aria-labelledby="credit-hours">
-          <h2 id="credit-hours">How Do semester hours Affect College GPA?</h2>
+        <section aria-labelledby="semester-impact">
+          <h2 id="semester-impact">
+            How Do semester hours Affect College GPA?
+          </h2>
           <p>
             semester hours represent the amount of academic work associated with
             a course. In a weighted GPA calculation, each course's semester
@@ -329,6 +339,13 @@ function SeoContent() {
         <section aria-labelledby="multiple">
           <h2 id="multiple">Calculate Your GPA for Multiple Courses</h2>
           <p>
+            Want an overall result across all semesters? Use our{" "}
+            <Link className="links" to="/cumulative-gpa-calculator">
+              Cumulative GPA Calculator
+            </Link>
+            .
+          </p>
+          <p>
             When calculating GPA for multiple courses, include the academic
             score and semester credits for every course covered by the
             calculation. Use this process:
@@ -354,7 +371,11 @@ function SeoContent() {
           <p>
             Some institutions exclude courses such as pass/fail classes or apply
             special rules to repeated courses. Follow your institution's
-            official policy for the most accurate cumulative GPA.
+            official policy for the most accurate{" "}
+            <Link className="links" to="/cumulative-gpa-calculator">
+              cumulative GPA
+            </Link>
+            .
           </p>
         </section>
       </article>

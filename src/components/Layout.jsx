@@ -1,39 +1,61 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import useRouteSeo from "../useRouteSeo.js";
 import { LogoIcon } from "../components/Logo.jsx";
 
 export const Layout = () => {
+  const navRef = useRef(null);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const [hidden, setHidden] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   useRouteSeo();
   useEffect(() => {
+    if (!open) return;
+    const onClick = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  useEffect(() => {
     setOpen(false);
+    setHidden(false);
     window.scrollTo(0, 0);
   }, [pathname]);
-
   useEffect(() => {
-    let lastY = window.scrollY;
+    let lastY = Math.max(0, window.scrollY);
+    let anchorY = lastY; // jahan se current direction shuru hui
+    let dir = 0; // 1 = neeche, -1 = upar
     let ticking = false;
+    const THRESHOLD = 12; // itne px lagatar ek taraf scroll hone par hi badlega
 
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
 
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const diff = y - lastY;
+        const y = Math.max(0, window.scrollY);
 
-        if (y < 80) {
-          setHidden(false);
-        } else if (diff > 8 && !open) {
-          setHidden(true);
-        } else if (diff < -8) {
-          setHidden(false);
+        if (y !== lastY) {
+          const d = y > lastY ? 1 : -1;
+          if (d !== dir) {
+            dir = d;
+            anchorY = lastY; // direction badli, naya anchor
+          }
+
+          if (y < 80) setHidden(false);
+          else if (dir === 1 && y - anchorY > THRESHOLD && !open)
+            setHidden(true);
+          else if (dir === -1 && anchorY - y > THRESHOLD) setHidden(false);
+
+          lastY = y;
         }
-
-        lastY = y;
         ticking = false;
       });
     };
@@ -44,10 +66,10 @@ export const Layout = () => {
   return (
     <>
       <header className={hidden ? "site-header hide" : "site-header"}>
-        <nav className="nav-inner" aria-label="Main navigation">
-          <Link to="/" className="logo" aria-label="Mr-Calculate home">
-            <LogoIcon size={38} />
-            Mr Calculate
+        <nav className="nav-inner" ref={navRef} aria-label="Main navigation">
+          <Link to="/" className="logo" aria-label="Mr Calculate home">
+            <LogoIcon size={34} />
+            <span>Mr Calculate</span>
           </Link>
 
           <button
@@ -64,25 +86,61 @@ export const Layout = () => {
             <NavLink to="/" end className="link">
               Home
             </NavLink>
+
+            {/* Tools menu  */}
+
+            <div
+              className="tools-dropdown"
+              onMouseEnter={() => {
+                if (window.innerWidth > 768) setIsOpen(true);
+              }}
+              onMouseLeave={() => {
+                if (window.innerWidth > 768) setIsOpen(false);
+              }}
+            >
+              <button
+                className="tools-dropdown-btn link"
+                onClick={() => setIsOpen((prev) => !prev)}
+                aria-expanded={isOpen}
+              >
+                GPA Calculators
+                <span className={`arrow ${isOpen ? "rotate" : ""}`}></span>
+              </button>
+
+              {isOpen && (
+                <div className="tools-dropdown-menu">
+                  <NavLink
+                    to="/college-gpa-calculator"
+                    onClick={() => setIsOpen(false)}
+                    className="link"
+                  >
+                    College GPA
+                  </NavLink>
+
+                  <NavLink
+                    to="/cumulative-gpa-calculator"
+                    onClick={() => setIsOpen(false)}
+                    className="link"
+                  >
+                    Cumulative GPA
+                  </NavLink>
+                </div>
+              )}
+            </div>
+
             <NavLink to="/faqs" className="link">
-              FAQS
+              FAQs
             </NavLink>
+
             <NavLink to="/contact-us" className="link">
               Contact Us
             </NavLink>
-            <NavLink to="/about-us" className="link">
-              About Us
-            </NavLink>
-            <Link
-              to="/college-gpa-calculator"
-              className="btn btn-light nav-cta"
-            >
+            <Link to="/college-gpa-calculator" className="nav-cta">
               Calculate GPA
             </Link>
           </div>
         </nav>
       </header>
-
       <Outlet />
 
       <footer className="site-footer">
@@ -108,7 +166,9 @@ export const Layout = () => {
                   </Link>
                 </li>
                 <li>
-                  <span className="soon">CGPA Calculator (soon)</span>
+                  <Link to="/cumulative-gpa-calculator">
+                    Cumulative GPA Calculator
+                  </Link>
                 </li>
                 <li>
                   <span className="soon">More tools (soon)</span>
