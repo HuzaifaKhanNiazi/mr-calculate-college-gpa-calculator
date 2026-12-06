@@ -60,6 +60,19 @@ export const PAGES = [
     ],
   },
   {
+    path: "/cgpa-to-percentage-calculator",
+    title: "CGPA to Percentage Calculator | Mr Calculate",
+    description:
+      "Free CGPA to percentage calculator. Convert CGPA to percentage or percentage to CGPA on a 10-point, 4.0 or custom scale with different Universities formulas.",
+    schema: [
+      webApp(
+        "CGPA to Percentage Calculator",
+        "/cgpa-to-percentage-calculator",
+        "Free CGPA to percentage calculator with 10-point, 4.0 and custom scales, different universities formulas and percentage to CGPA conversion.",
+      ),
+    ],
+  },
+  {
     path: "/about-us",
     title: "About Us | Mr Calculate",
     description:

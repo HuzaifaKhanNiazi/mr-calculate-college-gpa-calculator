@@ -274,10 +274,10 @@ const RELATED = [
     desc: "Work out your GPA for a single semester with credit hours and a custom grading scale.",
   },
   {
-    name: "Weighted GPA Calculator",
-    path: "",
-    ready: false,
-    desc: "Add extra weight for honors and AP courses to see your weighted GPA.",
+    name: "CGPA to Percentage Calculator",
+    path: "/cgpa-to-percentage-calculator",
+    ready: true,
+    desc: "Convert your CGPA to percentage or percentage to CGPA with popular formulas.",
   },
   {
     name: "Final Grade Calculator",

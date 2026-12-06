@@ -1,0 +1,61 @@
+.cp-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 16px;
+  flex-wrap: wrap;
+}
+.cp-tab {
+  flex: 1 1 160px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #c4dcf7;
+  background: #eaf3ff;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cp-tab.on {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.cp-form {
+  display: grid;
+  gap: 14px;
+}
+.cp-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cp-field label {
+  font-weight: 600;
+  color: #c4dcf7;
+  font-size: 0.92rem;
+}
+.cp-in {
+  height: 46px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #c9dbef;
+  border-radius: 10px;
+  background: #f7faff;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.cp-in[aria-invalid="true"] {
+  border-color: #d64545;
+}
+.cp-err {
+  color: #e13320;
+  font-size: 0.88rem;
+}
+.cp-formula {
+  background: #eaf3ff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}

@@ -9,6 +9,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsOfUse from "./pages/TermsOfUse.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
 import CumulativeGpaCalculator from "./components/CumulativeGpaCalculator.jsx";
+import CgpaToPercentage from "./components/CgpaToPercentage.jsx";
 function App() {
   return (
     <Routes>
@@ -18,6 +19,10 @@ function App() {
         <Route
           path="/cumulative-gpa-calculator"
           element={<CumulativeGpaCalculator />}
+        />
+        <Route
+          path="/cgpa-to-percentage-calculator"
+          element={<CgpaToPercentage />}
         />
         <Route path="/terms-of-use" element={<TermsOfUse />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

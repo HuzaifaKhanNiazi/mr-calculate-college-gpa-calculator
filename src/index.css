@@ -818,7 +818,7 @@ section {
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 190px;
+  min-width: 200px;
   background: white;
   display: flex;
   flex-direction: column;
@@ -830,7 +830,7 @@ section {
 
 .tools-dropdown-menu a {
   display: block;
-  padding: 12px;
+  padding: 8px 14px 8px 14px;
   color: #26364d;
   text-decoration: none;
   font-size: 16px;

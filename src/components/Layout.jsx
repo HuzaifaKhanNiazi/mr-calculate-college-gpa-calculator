@@ -124,6 +124,15 @@ export const Layout = () => {
                   >
                     Cumulative GPA
                   </NavLink>
+                  <NavLink
+                    to="/cgpa-to-percentage-calculator"
+                    onClick={() => {
+                      setIsOpen(false);
+                    }}
+                    className="link"
+                  >
+                    CGPA to Percentage
+                  </NavLink>
                 </div>
               )}
             </div>
