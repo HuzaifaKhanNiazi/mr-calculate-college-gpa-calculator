@@ -35,14 +35,7 @@ function SeoContent() {
     <main>
       <article className="content">
         <section aria-labelledby="what-is">
-          <h2 id="what-is">What Is a College GPA?</h2>
-          {/* <p>
-            A College GPA Calculator is an online tool that helps college and
-            university students calculate their Grade Point Average (GPA) based
-            on their course grades. GPA is a numerical representation of
-            academic performance, commonly calculated on a 4.0 scale in the
-            United States.
-          </p> */}
+          <h2 id="what-is">What is a College GPA?</h2>
           <p>
             GPA (Grade Point Average) in college is a number—usually on a 4.0
             scale—that summarizes your academic performance across your classes,
@@ -85,7 +78,7 @@ function SeoContent() {
         </section>
 
         <section aria-labelledby="how-to-use">
-          <h2 id="how-to-use">How to Use the College GPA Calculator</h2>
+          <h2 id="how-to-use">How to Use the College GPA Calculator?</h2>
           <p>Follow these simple steps to calculate your college GPA:</p>
           <ol>
             <li>
@@ -140,8 +133,8 @@ function SeoContent() {
           <h2 id="how-to-calc">How to Calculate College GPA</h2>
           <p>
             You can calculate GPA manually by multiplying each course's grade
-            points by its semester hours, adding the results, and dividing by
-            the total number of course credits.
+            points by its credit hours, adding the results, and dividing by the
+            total number of credit hours.
           </p>
 
           <h3>GPA Calculation Formula</h3>
@@ -168,7 +161,7 @@ function SeoContent() {
             you receive 12 quality points for that course.
           </p>
 
-          <h3>Semester GPA Calculation Example</h3>
+          <h3>College GPA Calculation Example</h3>
           <p>
             Suppose you completed four college courses with the following grades
             and semester hours. This example uses a common 4.0 grading scale.
@@ -239,19 +232,17 @@ function SeoContent() {
           <p>GPA = 41 ÷ 12 = 3.4167</p>
           <p>
             <strong>Final GPA: 3.42 out of 4.00</strong>, rounded to two decimal
-            places. You can use the Mr Calculate GPA Calculator to perform these
-            calculations automatically.
+            places. You can use the Mr Calculate gpa calculator college with
+            current gpa to perform these calculations automatically.
           </p>
         </section>
 
         <section aria-labelledby="semester-impact">
-          <h2 id="semester-impact">
-            How Do semester hours Affect College GPA?
-          </h2>
+          <h2 id="semester-impact">How do credit hours affect College GPA?</h2>
           <p>
-            semester hours represent the amount of academic work associated with
-            a course. In a weighted GPA calculation, each course's semester
-            hours determine how strongly its grade affects the overall result.
+            Credit hours represent the amount of academic work associated with a
+            course. In a weighted GPA calculation, each course's credit hours
+            determine how strongly its grade affects the overall result.
           </p>
           <p>For example, consider these two courses:</p>
           <ul>
@@ -289,9 +280,9 @@ function SeoContent() {
             </li>
           </ul>
           <p>
-            Using a GPA Calculator with Credit Hours helps you account for these
-            differences and calculate a more accurate result than simply
-            averaging letter grades.
+            Using a GPA Calculator College with Credit Hours helps you account
+            for these differences and calculate a more accurate result than
+            simply averaging letter grades.
           </p>
         </section>
 
@@ -371,11 +362,7 @@ function SeoContent() {
           <p>
             Some institutions exclude courses such as pass/fail classes or apply
             special rules to repeated courses. Follow your institution's
-            official policy for the most accurate{" "}
-            <Link className="links" to="/cumulative-gpa-calculator">
-              cumulative GPA
-            </Link>
-            .
+            official policy for the most accurate cumulative GPA.
           </p>
         </section>
       </article>

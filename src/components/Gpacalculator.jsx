@@ -242,7 +242,7 @@ function GpaCalculator() {
             College GPA Calculator
           </h1>
           <p className="hero-text">
-            Calculate your college GPA quickly and easily with the{" "}
+            Calculate your GPA quickly and easily with the{" "}
             <strong>College GPA Calculator</strong>. Enter your course grades
             and credit hours to find your Grade Point Average (GPA).
           </p>
