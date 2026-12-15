@@ -215,7 +215,7 @@ function Select({ value, onChange, label, children }) {
 
 const TOC = [
   ["what-is-cumulative-gpa", "What is cumulative GPA?"],
-  ["use-the-calculator", "How to find your cumulative GPA with the calculator"],
+  ["use-the-calculator", "How to find the cumulative GPA with the calculator"],
   [
     "calculate-cumulative-gpa",
     "How to calculate cumulative GPA, with an example",
@@ -231,6 +231,14 @@ const FAQS = [
     a: "Yes, in most cases. CGPA stands for cumulative grade point average and means the same thing as cumulative GPA. Some universities, mostly outside the United States, report it on a different scale such as 5.0 or 10. Use the custom grading scale option to match your university.",
   },
   {
+    q: "How do I figure out cumulative GPA?",
+    a: "You can figure out your cumulative GPA by adding all quality points earned across all completed courses and divide them by total credit hours.",
+  },
+  {
+    q: "how to calculate cgpa from gpa?",
+    a: "Calculate CGPA from semester GPAs by multiplying each semester's GPA by its credit hours, adding those totals together, and dividing by the total credit hours across all semesters.",
+  },
+  {
     q: "Do retaken classes change my cumulative GPA?",
     a: "Yes, but how much depends on your university's policy. Many colleges drop the old grade and count only the new one, while some average both attempts. In the calculator, add the old attempt under Retaking a class? to remove it from your totals, or leave it out if your school averages both grades. Check your catalog for the exact rule.",
   },
@@ -242,17 +250,10 @@ const FAQS = [
     q: "How many semesters does cumulative GPA include?",
     a: "Cumulative GPA includes every semester from the start of high school, college or university through the most recently completed term.",
   },
+
   {
-    q: "How do you calculate cumulative GPA?",
-    a: "It is calculated by dividing your total grade points earned by your total credit hours attempted.",
-  },
-  {
-    q: "Can you raise a low cumulative GPA?",
+    q: "Can I raise a low cumulative GPA?",
     a: "Yes, you can raise a low cumulative GPA, provided you still have remaining courses or are eligible to retake low-graded classes under your school's policies.",
-  },
-  {
-    q: "how to calculate cgpa from gpa?",
-    a: "Calculate CGPA from semester GPAs by multiplying each semester's GPA by its credit hours, adding those totals together, and dividing by the total credit hours across all semesters.",
   },
 ];
 
@@ -1232,7 +1233,7 @@ export default function CumulativeGpaCalculator() {
 
         <section aria-labelledby="use-the-calculator">
           <h2 id="use-the-calculator">
-            How to find your cumulative GPA with the calculator?
+            How to find the cumulative GPA with the calculator?
           </h2>
           <ol>
             <li>
@@ -1443,7 +1444,7 @@ export default function CumulativeGpaCalculator() {
             but by only about 0.14 after 90 credits.
           </p>
 
-          <h3>How to plan a target cumulative GPA</h3>
+          <h3>How to calculate your target cumulative GPA?</h3>
           <p>
             To see what you need in the next term, rearrange the same formula:
           </p>

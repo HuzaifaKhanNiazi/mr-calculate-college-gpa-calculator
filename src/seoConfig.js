@@ -48,7 +48,7 @@ export const PAGES = [
   },
   {
     path: "/cumulative-gpa-calculator",
-    title: "Cumulative GPA Calculator | Mr Calculate",
+    title: "Cumulative GPA Calculator:Calculate Your Overall GPA",
     description:
       "Free cumulative GPA calculator. Add semesters, previous GPA and credits, retaken classes, major GPA and a custom grading scale to find your overall GPA.",
     schema: [
@@ -61,7 +61,7 @@ export const PAGES = [
   },
   {
     path: "/cgpa-to-percentage-calculator",
-    title: "CGPA to Percentage Calculator | Mr Calculate",
+    title: "CGPA to Percentage Calculator",
     description:
       "Free CGPA to percentage calculator. Convert CGPA to percentage or percentage to CGPA on a 10-point, 4.0 or custom scale with different Universities formulas.",
     schema: [
